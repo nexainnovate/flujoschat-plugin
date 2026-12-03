@@ -82,8 +82,8 @@ que no puede.
 |---|---|---|
 | `run_team` | Sí (llama al modelo) | Ejecuta de verdad las herramientas HTTP, MCP y Apps Script del equipo. De las capacidades integradas el corte es por HERRAMIENTA: las que modifican datos se niegan («estás en una prueba»), y las que solo consultan se ejecutan de verdad — con Google eso sale hacia la cuenta real del dueño (sus calendarios, sus horas ocupadas, las filas de sus hojas y el texto de sus documentos de Drive). Una misma capacidad puede tener de las dos. No envía WhatsApp ni correo |
 | `search_knowledge` | Sí (embebe la consulta) | No |
-| `create_knowledge_document` | Sí (se indexa al crearse) | El documento nace con la búsqueda encendida: la IA lo usa en cuanto está listo |
-| `update_knowledge_document` | Sí, si la búsqueda está encendida y el texto cambió | Reemplaza lo que sirve la IA |
+| `create_knowledge_document` | Solo con `ragEnabled: true` (se indexa al crearse) | Sin `ragEnabled` nace como borrador FUERA del índice: ningún agente lo usa hasta encenderlo. Con `ragEnabled: true` (solo dueño o admin) la IA lo usa en cuanto está listo. `readScope: MANAGERS` lo deja solo para dueño y administradores y nunca entra al índice |
+| `update_knowledge_document` | Sí, si la búsqueda está encendida y el texto cambió | Reemplaza lo que sirve la IA. Con `expectedVersion`, un 409 si otro guardó entretanto |
 | `set_knowledge_document_rag` al encender | Sí, si el índice estaba desactualizado | La IA empieza o deja de usar el documento |
 | `reprocess_knowledge_document` | Sí, siempre | Reindexa |
 | `test_ai_tool` (HTTP o Apps Script) | No | Llamada real al sistema o al script del dueño, con la credencial o la clave guardada. Si escribe, escribe |
@@ -91,9 +91,9 @@ que no puede.
 | `save_agent_prompt_draft` | No | Solo guarda el borrador: lo que atiende no cambia hasta publicar |
 | `create_custom_field`, `upload_agent_image` | No | Crean un campo de la ficha (no se puede editar ni borrar por aquí) o suben una foto al gestor de archivos (repetir sube otra) |
 | `delete_agent`, `delete_team`, `delete_ai_tool`, `delete_knowledge_category`, `delete_knowledge_document` | No | Irreversibles. Borrar una categoría borra sus documentos |
-| `validate_team`, `get_agent_schema`, `list_agents`, `get_agent`, `list_agent_prompt_versions`, `diff_agent_prompt`, `list_agent_images`, `list_custom_fields`, `list_teams`, `get_team`, `list_ai_tools`, `list_knowledge_categories`, `list_knowledge_documents`, `get_knowledge_document`, `list_knowledge_document_versions`, `get_ai_config`, `get_ai_balance` | No | No |
+| `validate_team`, `get_agent_schema`, `list_agents`, `get_agent`, `list_agent_prompt_versions`, `diff_agent_prompt`, `list_agent_images`, `list_custom_fields`, `list_teams`, `get_team`, `list_ai_tools`, `list_knowledge_categories`, `list_knowledge_documents`, `get_knowledge_document`, `list_knowledge_document_versions`, `get_company_context`, `search_company_knowledge`, `get_related`, `get_ai_config`, `get_ai_balance` | No | No |
 | Demostración pública del equipo (panel) | Sí, con cupo diario | No ejecuta acciones reales |
-| Importar de Drive (panel, estudio de conocimiento) | Sí, al indexar cada documento y en cada sincronización que traiga un cambio | El documento entra con la búsqueda encendida; quitarlo de la lista de Drive lo retira del índice |
+| Importar de Drive (panel, estudio de conocimiento) | Sí, al indexar cada documento y en cada sincronización que traiga un cambio | El documento entra fuera del índice salvo que se marque la casilla de usar en atención; quitarlo de la lista de Drive lo retira del índice |
 
 ## 4. Permisos, en una tabla
 

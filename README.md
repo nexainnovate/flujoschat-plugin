@@ -88,6 +88,9 @@ backend + `/api/v1/mcp`. El servidor publica su metadata OAuth en:
   cuenta.
 - **Nunca te piden una credencial por el chat**: el servidor las rechaza. Las claves de tus
   herramientas se añaden en el panel.
+- **Leen primero el cerebro de tu empresa** (`get_company_context`, `search_company_knowledge` y
+  `get_related`, sin gastar): lo que ya escribiste de tu negocio no te lo vuelven a preguntar, y
+  antes de cambiar un documento te dicen qué agentes lo usan.
 - **Avisan de lo que gasta saldo de IA** antes de hacerlo: probar un equipo (`run_team`), buscar
   en el conocimiento (`search_knowledge`), crear o reindexar documentos.
 - Te dejan una lista de **pendientes del panel** (credenciales, capacidades integradas, archivos,

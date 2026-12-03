@@ -20,6 +20,8 @@ el prompt se cambia por borrador y se muestra el antes y el después antes de gu
 5. Si el cambio toca el prompt: `list_agent_prompt_versions` — si ya hay un borrador de otra
    persona, pregunta antes de pisarlo.
 6. Si el cambio toca el modelo: `get_ai_balance` para saber el modo.
+7. Si el cambio toca el conocimiento o el tono: `get_company_context` (sin gastar) para ver qué
+   tiene escrito la empresa, y `search_company_knowledge` para encontrar el documento de un tema.
 
 ## 1. Clasificar lo que piden
 
@@ -50,6 +52,11 @@ Antes de seguir: cada hallazgo tiene un cambio concreto (prompt, herramienta, co
 - **Herramientas:** para atar o soltar una suelta, `addToolIds` / `removeToolIds` (no tocan las
   demás; no se mezclan con `toolIds`). Una capacidad integrada que no exista como fila se
   enciende antes con `create_ai_tool` (tipo `BUILTIN`); sus ajustes siguen en el panel.
+- **Un documento de conocimiento:** antes de cambiarlo, `get_related` con su id. Te dice qué
+  agentes lo usan para atender y qué páginas lo enlazan: díselo al dueño («lo usan Vendedor y
+  Soporte, cambia lo que responden»). Edita con `update_knowledge_document` pasando
+  `expectedVersion` (la versión que leíste): si otro guardó entretanto, responde 409 y hay que
+  releer. Un documento nuevo nace fuera del índice salvo `ragEnabled: true`.
 - **Categorías** (o `toolIds` si mandas la lista entera): parte de la lista actual de `get_agent`,
   aplica altas y bajas y muestra la LISTA FINAL completa marcando qué entra y qué sale. Ids
   verificados con `list_knowledge_categories` y `list_ai_tools`.

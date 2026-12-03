@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.6.0 — 2026-12-03
+
+El cerebro de la empresa (FlujosChat #483 y #491).
+
+- **Nuevo:** las IAs leen primero el cerebro con `get_company_context` (portada con su texto,
+  horario e índice de páginas), `search_company_knowledge` (búsqueda por texto, borradores e
+  internas incluidas) y `get_related` (qué agentes, páginas y personas dependen de una página).
+  Ninguna gasta saldo. `crear-agente`, `actualizar-agente`, el auditor y la tabla de costes las
+  usan.
+- **Cambiado:** un documento de conocimiento NUEVO nace como borrador **fuera del índice**. Las
+  recetas pasan `ragEnabled: true` cuando el agente tiene que responder con él (si no, queda
+  guardado y ningún agente lo usa). Lo mismo al importar de Drive.
+- **Cambiado:** `update_knowledge_document` con `expectedVersion` para no pisar lo que otro guardó,
+  y aviso de no copiar páginas «solo dueño y administradores» al prompt de un agente.
+
 ## 1.5.0 — 2026-11-26
 
 Cómo escribir un buen prompt y cómo conectar bien las herramientas. Es lo del PR #7, que se había

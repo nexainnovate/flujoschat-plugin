@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.7.0 — 2026-12-14
+
+- **Nuevo:** skill `videos-animados`. Hace vídeos animados narrados (Reels, TikTok, Shorts o
+  YouTube) de punta a punta: guion con fuentes, voz, tiempos por palabra, figuras SVG planas y
+  render a MP4 con Remotion. El render corre en el equipo de quien la usa (Node 18+, ffmpeg y
+  Python 3; `instalar.sh` prepara `~/videos-animados/` la primera vez) y no gasta saldo de
+  FlujosChat. La voz se graba o se genera con ElevenLabs con la clave del propio usuario, que
+  pide permiso antes de cada llamada. No usa el MCP de FlujosChat salvo para publicar el vídeo
+  con `publicar-en-redes`.
+
 ## 1.6.0 — 2026-12-03
 
 El cerebro de la empresa (FlujosChat #483 y #491).

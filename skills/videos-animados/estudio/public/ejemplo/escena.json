@@ -1,0 +1,125 @@
+{
+  "carpeta": "ejemplo",
+  "tema": "oceano",
+  "ancho": 1920,
+  "alto": 1080,
+  "fps": 30,
+  "tomas": [
+    {
+      "inicio": 0,
+      "fin": 3.5,
+      "nota": "Hace 360 millones de años… uno de los cazadores más temidos",
+      "entrada": 0.6,
+      "fondo": { "profundidad": 0.35 },
+      "camara": { "zoomDe": 1, "zoomA": 1.12, "x": 1200, "y": 560 },
+      "elementos": [
+        { "tipo": "etiqueta", "texto": "Hace 360 millones de años", "t0": 0.3 },
+        {
+          "tipo": "grupo", "cantidad": 7, "x": 560, "y": 420, "area": { "ancho": 420, "alto": 120 },
+          "ancho": 90, "modo": "silueta", "opacidad": 0.7, "nadar": { "vx": 30 },
+          "partes": [
+            { "src": "figuras/pez-cola.svg", "pivote": [0.28, 0.5], "vaiven": 14, "periodo": 0.7 },
+            { "src": "figuras/pez-cuerpo.svg" }
+          ]
+        },
+        {
+          "tipo": "figura", "x": 1250, "y": 600, "ancho": 300, "modo": "silueta", "nadar": { "vx": -18 }, "espejo": true,
+          "partes": [
+            { "src": "figuras/pez-cola.svg", "pivote": [0.28, 0.5], "vaiven": 9, "periodo": 1.3 },
+            { "src": "figuras/pez-cuerpo.svg" }
+          ]
+        },
+        { "tipo": "texto", "texto": "uno de los cazadores más *temidos*", "t0": 1.4 }
+      ]
+    },
+    {
+      "inicio": 3.5,
+      "fin": 7.5,
+      "nota": "Abrió la boca… y no tenía dientes. Tenía cuchillas.",
+      "fondo": { "profundidad": 0.65, "foco": { "x": 960, "ancho": 760 } },
+      "camara": { "zoomDe": 1.05, "zoomA": 1.25, "x": 1130, "y": 520 },
+      "elementos": [
+        {
+          "tipo": "figura", "x": 900, "y": 540, "ancho": 760, "nadar": { "vx": 12 },
+          "partes": [
+            { "src": "figuras/pez-cola.svg", "pivote": [0.28, 0.5], "vaiven": 7, "periodo": 1.6 },
+            { "src": "figuras/pez-cuerpo.svg" },
+            { "src": "figuras/pez-aleta.svg", "pivote": [0.66, 0.58], "vaiven": 10, "periodo": 1.1 }
+          ]
+        },
+        { "tipo": "circulo", "x": 1225, "y": 545, "rx": 85, "ry": 62, "t0": 1.0, "capa": "mundo" },
+        { "tipo": "sello", "texto": "Cuchillas", "x": 1500, "y": 330, "t0": 2.1 },
+        { "tipo": "texto", "texto": "no tenía *dientes*", "t0": 0.4, "t1": 2.0 }
+      ]
+    },
+    {
+      "inicio": 7.5,
+      "fin": 11,
+      "nota": "Armadura de hueso, mandíbula de cuchillas… y 4 metros",
+      "fondo": { "tema": "noche", "profundidad": 0.4 },
+      "camara": { "zoomDe": 1, "zoomA": 1.08 },
+      "elementos": [
+        {
+          "tipo": "figura", "x": 1300, "y": 560, "ancho": 620,
+          "partes": [
+            { "src": "figuras/pez-cola.svg", "pivote": [0.28, 0.5], "vaiven": 6, "periodo": 1.8 },
+            { "src": "figuras/pez-cuerpo.svg" }
+          ]
+        },
+        {
+          "tipo": "lista", "x": 150, "y": 380,
+          "items": [
+            { "texto": "Armadura de hueso", "t0": 0.3, "check": true },
+            { "texto": "Mandíbula de cuchillas", "t0": 1.2, "check": true },
+            { "texto": "Hasta 4 metros", "t0": 2.2, "tono": "rojo" }
+          ]
+        }
+      ]
+    },
+    {
+      "inicio": 11,
+      "fin": 14,
+      "nota": "Un estudio comparó 906 especies, vivas y fósiles",
+      "fondo": { "profundidad": 0.7, "rayos": false },
+      "elementos": [
+        { "tipo": "etiqueta", "texto": "Estudio de 2023" },
+        { "tipo": "grupo", "cantidad": 40, "x": 960, "y": 520, "area": { "ancho": 1500, "alto": 520 }, "ancho": 46, "modo": "fantasma", "nadar": { "vx": 14 }, "src": "figuras/pez-cuerpo.svg", "semilla": 3 },
+        { "tipo": "numero", "a": 906, "x": 960, "y": 500, "t0": 0.2, "dur": 1.6 },
+        { "tipo": "texto", "texto": "especies comparadas, *vivas* y *fósiles*", "t0": 1.2 }
+      ]
+    },
+    {
+      "inicio": 14,
+      "fin": 17.5,
+      "nota": "Se creía de 10 m; el nuevo cálculo dice ~3,4 m",
+      "fondo": { "profundidad": 0.55 },
+      "elementos": [
+        { "tipo": "etiqueta", "texto": "Nueva estimación" },
+        { "tipo": "regla", "lineas": [ { "y": 330, "texto": "10 M" }, { "y": 600, "texto": "4 M" }, { "y": 800, "texto": "0 M" } ] },
+        { "tipo": "figura", "x": 1250, "y": 560, "ancho": 1000, "modo": "fantasma", "src": "figuras/pez-cuerpo.svg", "balanceo": 0 },
+        { "tipo": "tachar", "x": 1250, "y": 560, "tam": 220, "t0": 0.9 },
+        {
+          "tipo": "figura", "x": 520, "y": 730, "ancho": 300,
+          "partes": [
+            { "src": "figuras/pez-cola.svg", "pivote": [0.28, 0.5], "vaiven": 8, "periodo": 1.4 },
+            { "src": "figuras/pez-cuerpo.svg" }
+          ]
+        },
+        { "tipo": "cota", "x1": 390, "y1": 830, "x2": 655, "y2": 830, "texto": "~3,4 m adulto", "t0": 1.6 },
+        { "tipo": "sello", "texto": "Más corto, no más pequeño", "tono": "verde", "x": 1350, "y": 250, "t0": 2.3, "tam": 30 }
+      ]
+    },
+    {
+      "inicio": 17.5,
+      "fin": 21,
+      "nota": "Fuerza de mordida y cuántos fósiles quedan",
+      "salida": 0.6,
+      "fondo": { "tema": "papel" },
+      "elementos": [
+        { "tipo": "barra", "x": 160, "y": 230, "ancho": 1000, "valor": 0.82, "titulo": "Fuerza de mordida", "numero": 4400, "unidad": "N", "t0": 0.2 },
+        { "tipo": "iconos", "x": 160, "y": 520, "cantidad": 20, "cols": 10, "celda": 64, "icono": "cuadro", "t0": 1.0, "dur": 1.0, "perdidos": { "desde": 4, "t": 2.4 }, "leyenda": "cada cuadro = 5 fósiles" },
+        { "tipo": "pastilla", "texto": "Solo 4 casi completos", "x": 1000, "y": 600, "t0": 2.6, "tono": "rojo" }
+      ]
+    }
+  ]
+}

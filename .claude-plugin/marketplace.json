@@ -8,8 +8,8 @@
   "plugins": [
     {
       "name": "flujoschat",
-      "description": "Crea, actualiza y audita agentes de IA, crea y edita flujos de WhatsApp, y publica en Instagram, Facebook y LinkedIn desde FlujosChat",
-      "version": "1.6.0",
+      "description": "Crea, actualiza y audita agentes de IA, crea y edita flujos de WhatsApp, publica en Instagram, Facebook y LinkedIn desde FlujosChat, y hace vídeos animados",
+      "version": "1.7.0",
       "source": {
         "source": "github",
         "repo": "nexainnovate/flujoschat-plugin"

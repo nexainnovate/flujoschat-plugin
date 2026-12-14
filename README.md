@@ -11,7 +11,7 @@ en [FlujosChat](https://www.flujoschat.com) directamente desde Claude, vía un s
   herramientas, base de conocimiento, saldo) y para los canales y las redes (Instagram, la página
   de Facebook y la de LinkedIn: publicar, programar, comentarios y métricas). Dos de ellas traen el contrato completo y
   siempre al día: `get_flow_schema` y `get_agent_schema`.
-- **Seis skills**, que Claude aplica cuando reconoce lo que pides:
+- **Siete skills**, que Claude aplica cuando reconoce lo que pides:
 
   | Skill | Cuándo se dispara |
   |---|---|
@@ -21,6 +21,11 @@ en [FlujosChat](https://www.flujoschat.com) directamente desde Claude, vía un s
   | `actualizar-agente` | "mi agente responde mal", "cámbiale el tono", "conéctale la agenda", "revisa mi agente", "desactívalo" |
   | `crear-equipo` | "arma un equipo con ventas y soporte", "que recepción derive", "pásalo a modo supervisor", "valida mi equipo" |
   | `publicar-en-redes` | "publica esto en Instagram", "programa un post en Facebook", "comparte esto en LinkedIn", "responde a los comentarios", "cómo le fue a mi último post" |
+  | `videos-animados` | "haz un vídeo animado de mi negocio", "un reel explicativo", "anima este guion", "vídeo con voz en off" |
+
+  `videos-animados` no usa tu cuenta de FlujosChat: renderiza en tu equipo con Remotion y necesita
+  Node 18+, ffmpeg y Python 3. La voz la grabas tú o sale de ElevenLabs con tu propia clave. Ver
+  `skills/videos-animados/INSTALAR.md`.
 
 - **Un subagente**, `auditor-agente-ia`: revisa un agente o un equipo en modo solo lectura y
   devuelve hallazgos con el cambio propuesto. No escribe nada y no gasta saldo.
